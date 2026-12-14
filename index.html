@@ -1,0 +1,2137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0c151b">
+<link rel="icon" type="image/png" href="assets/logo/logo.png">
+
+<title>UniKreate — Creative Marketing Agency</title>
+<meta name="description" content="UniKreate is an Adilabad-based creative marketing agency offering video editing, social media management, advertising and creative design.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #0c151b;
+    --bg-secondary: #111e26;
+    --surface: #14242c;
+    --surface-light: rgba(255,255,255,.045);
+    --teal: #25c4c1;
+    --teal-dark: #159c9a;
+    --white: #f2f5f5;
+    --muted: #a3b0b7;
+    --line: rgba(205,225,229,.13);
+    --radius: 18px;
+    --container: 1160px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 95px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+body, button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font: inherit;
+}
+
+img, video {
+    max-width: 100%;
+}
+
+.container {
+    width: min(var(--container), calc(100% - 64px));
+    margin: auto;
+}
+
+.section {
+    padding: 112px 0;
+}
+
+.section-heading {
+    max-width: 700px;
+    margin-bottom: 48px;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: var(--teal);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+}
+
+.eyebrow::before {
+    content: "";
+    width: 36px;
+    height: 1px;
+    background: var(--teal);
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Manrope', sans-serif;
+    line-height: 1.2;
+    letter-spacing: -1.4px;
+}
+
+.section-heading h2 {
+    font-size: clamp(32px, 4.5vw, 48px);
+    font-weight: 700;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 17px;
+    margin-top: 17px;
+    max-width: 590px;
+}
+
+.accent {
+    color: var(--teal);
+}
+
+/* SUBTLE MOTION & SCROLL REVEAL */
+
+@keyframes heroFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-content > * {
+    animation: heroFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-content > *:nth-child(2) {
+    animation-delay: 0.07s;
+}
+
+.hero-content > *:nth-child(3) {
+    animation-delay: 0.14s;
+}
+
+.hero-content > *:nth-child(4) {
+    animation-delay: 0.21s;
+}
+
+.hero-content > *:nth-child(5) {
+    animation-delay: 0.28s;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* NAVIGATION */
+
+.navbar {
+    height: 84px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(12,21,27,.88);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--line);
+}
+
+.nav-inner {
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.brand img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    border-radius: 0;
+}
+
+.brand span span {
+    color: var(--teal);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+}
+
+.nav-links a {
+    color: #b4c0c5;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .25s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--teal);
+}
+
+.nav-cta {
+    padding: 12px 21px;
+    border: 1px solid rgba(37,196,193,.5);
+    border-radius: 7px;
+    background: rgba(37,196,193,.06);
+    color: var(--teal) !important;
+}
+
+.nav-cta:hover {
+    background: var(--teal);
+    color: #071719 !important;
+}
+
+.menu-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    background: rgba(255,255,255,.03);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    min-height: 690px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 80% 28%, rgba(22,157,156,.13), transparent 36%),
+        radial-gradient(ellipse at 10% 90%, rgba(18,86,104,.13), transparent 38%),
+        var(--bg);
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 470px;
+    height: 470px;
+    border: 1px solid rgba(37,196,193,.08);
+    border-radius: 50%;
+    right: -190px;
+    top: 80px;
+    box-shadow:
+        0 0 0 60px rgba(37,196,193,.018),
+        0 0 0 120px rgba(37,196,193,.012);
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+    padding: 100px 0 110px;
+}
+
+.hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid rgba(205,225,229,.18);
+    background: rgba(20,36,44,.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 9px 16px;
+    border-radius: 50px;
+    color: #b7c6cb;
+    font-size: 13px;
+    margin-bottom: 34px;
+    box-shadow: inset 0 1px rgba(255,255,255,.06);
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--teal);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--teal);
+}
+
+.hero h1 {
+    font-size: clamp(48px, 7.2vw, 86px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -4px;
+    max-width: 850px;
+}
+
+.hero h1 span {
+    color: var(--teal);
+}
+
+.hero-description {
+    max-width: 640px;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.85;
+    margin-top: 25px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 35px;
+}
+
+.btn {
+    min-height: 53px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 0 24px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: .25s ease;
+}
+
+.btn-primary {
+    background: var(--teal);
+    color: #071719;
+    border: 1px solid var(--teal);
+    box-shadow: 0 8px 24px rgba(37,196,193,.16);
+}
+
+.btn-primary:hover {
+    background: #4cddda;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    color: var(--white);
+    background: rgba(255,255,255,.025);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,.2);
+}
+
+.btn-outline:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+    transform: translateY(-2px);
+}
+
+.hero-note {
+    margin-top: 55px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    color: #9aaab1;
+    font-size: 13px;
+}
+
+.hero-note strong {
+    color: var(--white);
+    font-weight: 600;
+}
+
+/* INTRO STRIP */
+
+.intro-strip {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: rgba(16,28,35,.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.strip-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 28px 0;
+}
+
+.strip-label {
+    color: #8d9da4;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.client-names {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 32px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.client-names span {
+    color: #d5e0e2;
+    transition: color 0.25s ease;
+}
+
+.client-names span:hover {
+    color: var(--teal);
+}
+
+/* SERVICES */
+
+.services {
+    background: var(--bg-secondary);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.service-card {
+    position: relative;
+    overflow: hidden;
+    padding: 35px;
+    min-height: 225px;
+    border: 1px solid rgba(205,225,229,.15);
+    border-radius: var(--radius);
+    background: linear-gradient(145deg, rgba(255,255,255,.06), rgba(20,36,44,.55) 55%, rgba(255,255,255,.015));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: inset 0 1px rgba(255,255,255,.06), 0 12px 28px rgba(0,0,0,.18);
+    transition: .3s ease;
+}
+
+.service-card:hover {
+    border-color: rgba(37,196,193,.42);
+    background: linear-gradient(145deg, rgba(37,196,193,.1), rgba(20,36,44,.65) 55%, rgba(255,255,255,.02));
+    transform: translateY(-4px);
+    box-shadow: inset 0 1px rgba(255,255,255,.09), 0 18px 34px rgba(0,0,0,.25);
+}
+
+.service-number {
+    color: var(--teal);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.service-card h3 {
+    font-size: 23px;
+    margin: 22px 0 12px;
+    letter-spacing: -.7px;
+}
+
+.service-card p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 470px;
+}
+
+/* WORK SHOWCASE STACK (COMPACT 9:16 + SYMMETRICAL BOTH SIDES + > / < BUTTONS) */
+
+.work {
+    background:
+        radial-gradient(ellipse at 100% 20%, rgba(23,132,137,.08), transparent 38%),
+        var(--bg);
+}
+
+.work-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.work-header .section-heading {
+    margin-bottom: 0;
+}
+
+.work-count {
+    color: #85959d;
+    font-size: 13px;
+    white-space: nowrap;
+    padding-bottom: 9px;
+}
+
+.reel-stage-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 8px 0 4px;
+}
+
+.reel-deck {
+    position: relative;
+    width: min(230px, 60vw);
+    height: 468px;
+    flex-shrink: 0;
+}
+
+.work-card {
+    position: absolute;
+    inset: 0;
+    padding: 9px;
+    border-radius: 15px;
+    border: 1px solid rgba(37,196,193,.28);
+    background: linear-gradient(155deg, rgba(20,36,44,.94), rgba(12,21,27,.97));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow:
+        0 0 0 1px rgba(37,196,193,.08),
+        0 0 12px rgba(37,196,193,.11),
+        0 14px 28px rgba(0,0,0,.35);
+    transition:
+        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.35s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+    transform-origin: center bottom;
+}
+
+/* Active center card */
+.work-card[data-slot="0"] {
+    z-index: 5;
+    opacity: 1;
+    transform: translateX(0) scale(1) rotate(0deg);
+    border-color: rgba(37,196,193,.5);
+    box-shadow:
+        0 0 0 1px rgba(37,196,193,.16),
+        0 0 16px rgba(37,196,193,.16),
+        0 16px 32px rgba(0,0,0,.44);
+}
+
+/* Right side stacked cards */
+.work-card[data-slot="1"] {
+    z-index: 4;
+    opacity: 0.78;
+    transform: translateX(34px) scale(0.93) rotate(2.6deg);
+}
+
+.work-card[data-slot="2"] {
+    z-index: 3;
+    opacity: 0.5;
+    transform: translateX(62px) scale(0.86) rotate(5deg);
+}
+
+/* Left side stacked cards */
+.work-card[data-slot="-1"] {
+    z-index: 4;
+    opacity: 0.78;
+    transform: translateX(-34px) scale(0.93) rotate(-2.6deg);
+}
+
+.work-card[data-slot="-2"] {
+    z-index: 3;
+    opacity: 0.5;
+    transform: translateX(-62px) scale(0.86) rotate(-5deg);
+}
+
+.work-card.swipe-left {
+    z-index: 6;
+    opacity: 0;
+    transform: translateX(-115px) scale(0.9) rotate(-6deg);
+}
+
+.work-card.swipe-right {
+    z-index: 6;
+    opacity: 0;
+    transform: translateX(115px) scale(0.9) rotate(6deg);
+}
+
+.video-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #172831;
+    border: 1px solid rgba(37,196,193,.22);
+    box-shadow: 0 0 8px rgba(37,196,193,.08);
+}
+
+.video-frame video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #172831;
+}
+
+.work-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 2px 2px;
+}
+
+.work-category {
+    color: var(--teal);
+    font-size: 9px;
+    letter-spacing: 1.4px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.work-info h3 {
+    font-size: 14px;
+    margin-top: 3px;
+    letter-spacing: -.3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.work-info p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.reel-nav-btn {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(37,196,193,.42);
+    background: rgba(20,36,44,.75);
+    color: var(--teal);
+    font-size: 20px;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(37,196,193,.15);
+    transition: transform .22s ease, background .22s ease, color .22s ease, box-shadow .22s ease;
+    z-index: 7;
+}
+
+.reel-nav-btn:hover {
+    background: var(--teal);
+    color: #071719;
+    box-shadow: 0 0 16px rgba(37,196,193,.3);
+    transform: scale(1.06);
+}
+
+.reel-nav-btn:active {
+    transform: scale(0.96);
+}
+
+.reel-footer-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.reel-indicator {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.reel-indicator strong {
+    color: var(--teal);
+}
+
+/* PROCESS */
+
+.process {
+    background: #111d25;
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: rgba(255,255,255,.012);
+}
+
+.process-item {
+    padding: 37px 30px 40px 0;
+    position: relative;
+    transition: background .25s ease;
+}
+
+.process-item + .process-item {
+    border-left: 1px solid var(--line);
+    padding-left: 30px;
+}
+
+.process-number {
+    color: var(--teal);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.process-item h3 {
+    font-size: 22px;
+    margin: 27px 0 12px;
+    letter-spacing: -.6px;
+}
+
+.process-item p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.85;
+}
+
+/* ABOUT */
+
+.about {
+    background: var(--bg);
+}
+
+.about-layout {
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    gap: 85px;
+    align-items: start;
+}
+
+.about-title h2 {
+    font-size: clamp(37px, 5vw, 57px);
+    line-height: 1.16;
+    letter-spacing: -2px;
+}
+
+.about-content p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+.about-content strong {
+    color: var(--white);
+    font-weight: 700;
+}
+
+.about-facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 38px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+}
+
+.fact {
+    padding: 16px 18px;
+    border-radius: 12px;
+    border: 1px solid rgba(205,225,229,.13);
+    background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(20,36,44,.42));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.fact strong {
+    display: block;
+    color: var(--teal);
+    font-family: 'Manrope', sans-serif;
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.fact span {
+    color: #84959d;
+    font-size: 12px;
+}
+
+/* FAQ */
+
+.faq {
+    background: var(--bg-secondary);
+}
+
+.faq-layout {
+    display: grid;
+    grid-template-columns: .75fr 1.25fr;
+    gap: 75px;
+    align-items: start;
+}
+
+.faq-intro p {
+    color: var(--muted);
+    margin-top: 17px;
+    font-size: 15px;
+}
+
+.faq-list {
+    border-top: 1px solid var(--line);
+}
+
+.faq-item {
+    border-bottom: 1px solid var(--line);
+}
+
+.faq-question {
+    width: 100%;
+    padding: 24px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border: 0;
+    background: transparent;
+    color: var(--white);
+    text-align: left;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.faq-plus {
+    color: var(--teal);
+    font-size: 24px;
+    font-weight: 400;
+    transition: transform .25s;
+}
+
+.faq-answer {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows .3s ease;
+}
+
+.faq-answer > div {
+    overflow: hidden;
+}
+
+.faq-answer p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+    padding-bottom: 22px;
+}
+
+.faq-item.open .faq-answer {
+    grid-template-rows: 1fr;
+}
+
+.faq-item.open .faq-plus {
+    transform: rotate(45deg);
+}
+
+/* CONTACT */
+
+.contact {
+    padding: 110px 0;
+    background:
+        radial-gradient(ellipse at 85% 20%, rgba(37,196,193,.12), transparent 40%),
+        #101c23;
+}
+
+.contact-card {
+    position: relative;
+    overflow: hidden;
+    padding: 72px;
+    border: 1px solid rgba(37,196,193,.28);
+    border-radius: 20px;
+    background:
+        linear-gradient(125deg, rgba(37,196,193,.1), rgba(20,36,44,.52) 55%, rgba(255,255,255,.015));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: inset 0 1px rgba(255,255,255,.07), 0 16px 36px rgba(0,0,0,.22);
+}
+
+.contact-card::after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    right: -100px;
+    bottom: -130px;
+    border: 1px solid rgba(37,196,193,.2);
+    border-radius: 50%;
+    box-shadow: 0 0 0 35px rgba(37,196,193,.025),
+                0 0 0 70px rgba(37,196,193,.018);
+}
+
+.contact-card-content {
+    position: relative;
+    z-index: 2;
+    max-width: 730px;
+}
+
+.contact-card h2 {
+    font-size: clamp(37px, 5.5vw, 62px);
+    line-height: 1.16;
+    letter-spacing: -2.5px;
+}
+
+.contact-card p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.9;
+    max-width: 570px;
+    margin-top: 20px;
+}
+
+.contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 35px;
+}
+
+.contact-actions .btn {
+    min-width: 190px;
+}
+
+/* FOOTER */
+
+.footer {
+    background: #080f14;
+    border-top: 1px solid var(--line);
+    padding: 55px 0 25px;
+}
+
+.footer-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 50px;
+    padding-bottom: 40px;
+}
+
+.footer-brand {
+    max-width: 360px;
+}
+
+.footer-brand p {
+    color: #8999a0;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-top: 17px;
+}
+
+.footer-links h4 {
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-bottom: 17px;
+}
+
+.footer-links a {
+    display: block;
+    color: #92a1a8;
+    font-size: 13px;
+    margin: 10px 0;
+    transition: .2s;
+}
+
+.footer-links a:hover {
+    color: var(--teal);
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    border-top: 1px solid var(--line);
+    padding-top: 22px;
+    color: #71828a;
+    font-size: 12px;
+}
+
+.footer-bottom span:last-child {
+    color: var(--teal);
+}
+
+/* FLOATING WHATSAPP */
+
+.floating-whatsapp {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 900;
+    width: 53px;
+    height: 53px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--teal);
+    color: #071719;
+    box-shadow: 0 8px 30px rgba(37,196,193,.23);
+    transition: .25s;
+}
+
+.floating-whatsapp:hover {
+    transform: translateY(-4px);
+}
+
+.floating-whatsapp svg {
+    width: 25px;
+    height: 25px;
+    fill: currentColor;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .nav-links {
+        gap: 19px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .about-layout {
+        gap: 45px;
+    }
+
+    .faq-layout {
+        gap: 40px;
+    }
+
+    .contact-card {
+        padding: 55px;
+    }
+}
+
+@media (max-width: 700px) {
+    .container {
+        width: calc(100% - 40px);
+    }
+
+    .section {
+        padding: 78px 0;
+    }
+
+    .navbar {
+        height: 72px;
+    }
+
+    .brand {
+        font-size: 22px;
+    }
+
+    .brand img {
+        width: 36px;
+        height: 36px;
+        border-radius: 0;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        padding: 18px 20px 25px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: rgba(16,28,35,.96);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-bottom: 1px solid var(--line);
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 13px 5px;
+        font-size: 14px;
+        border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+
+    .nav-links .nav-cta {
+        text-align: center;
+        margin-top: 13px;
+        border: 1px solid rgba(37,196,193,.5);
+        padding: 12px;
+    }
+
+    .hero {
+        min-height: auto;
+    }
+
+    .hero-content {
+        padding: 95px 0 75px;
+    }
+
+    .hero h1 {
+        font-size: clamp(43px, 11vw, 65px);
+        letter-spacing: -2.8px;
+    }
+
+    .hero-description {
+        font-size: 15px;
+        line-height: 1.85;
+    }
+
+    .hero-tag {
+        font-size: 11px;
+    }
+
+    .hero-note {
+        margin-top: 38px;
+    }
+
+    .strip-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 25px 0;
+    }
+
+    .client-names {
+        gap: 13px 20px;
+        font-size: 13px;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .service-card {
+        padding: 28px;
+        min-height: auto;
+    }
+
+    .service-card h3 {
+        font-size: 21px;
+        margin-top: 17px;
+    }
+
+    .work-header {
+        display: block;
+    }
+
+    .work-count {
+        margin-top: 17px;
+    }
+
+    .reel-stage-wrap {
+        gap: 10px;
+    }
+
+    .reel-deck {
+        width: min(195px, 54vw);
+        height: 412px;
+    }
+
+    .work-card[data-slot="1"] {
+        transform: translateX(24px) scale(0.93) rotate(2.4deg);
+    }
+
+    .work-card[data-slot="2"] {
+        transform: translateX(44px) scale(0.86) rotate(4.6deg);
+    }
+
+    .work-card[data-slot="-1"] {
+        transform: translateX(-24px) scale(0.93) rotate(-2.4deg);
+    }
+
+    .work-card[data-slot="-2"] {
+        transform: translateX(-44px) scale(0.86) rotate(-4.6deg);
+    }
+
+    .reel-nav-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+    }
+
+    .process-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .process-item {
+        padding: 28px 0 !important;
+        border-left: 0 !important;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .process-item:last-child {
+        border-bottom: 0;
+    }
+
+    .process-item h3 {
+        margin: 16px 0 9px;
+        font-size: 21px;
+    }
+
+    .about-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .about-title h2 {
+        font-size: 43px;
+    }
+
+    .about-content p {
+        font-size: 15px;
+        line-height: 1.9;
+    }
+
+    .about-facts {
+        gap: 10px;
+    }
+
+    .fact {
+        padding: 13px 12px;
+    }
+
+    .fact strong {
+        font-size: 17px;
+    }
+
+    .fact span {
+        font-size: 11px;
+    }
+
+    .faq-layout {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .faq-question {
+        font-size: 15px;
+        padding: 21px 0;
+    }
+
+    .contact {
+        padding: 75px 0;
+    }
+
+    .contact-card {
+        padding: 35px 25px;
+        border-radius: 14px;
+    }
+
+    .contact-card h2 {
+        font-size: 39px;
+        letter-spacing: -1.7px;
+    }
+
+    .contact-card p {
+        font-size: 14px;
+    }
+
+    .contact-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .contact-actions .btn {
+        width: 100%;
+    }
+
+    .footer-main {
+        flex-direction: column;
+        gap: 35px;
+    }
+
+    .footer {
+        padding-top: 42px;
+    }
+
+    .floating-whatsapp {
+        right: 17px;
+        bottom: 18px;
+        width: 49px;
+        height: 49px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition-duration: .01ms !important;
+    }
+    .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+    <div class="container nav-inner">
+
+        <a href="#home" class="brand">
+            <img src="assets/logo/logo.png"
+                 alt="UniKreate Logo"
+                 onerror="this.style.display='none'">
+            <span>Uni<span>Kreate.</span></span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Open navigation"
+                aria-expanded="false">
+            ☰
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#work">Our Work</a>
+            <a href="#about">About</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contact" class="nav-cta">Let's Talk ↗</a>
+        </nav>
+
+    </div>
+</header>
+
+
+<!-- HERO -->
+
+<main>
+
+<section class="hero" id="home">
+    <div class="container">
+
+        <div class="hero-content">
+
+            <div class="hero-tag">
+                <span class="status-dot"></span>
+                Adilabad, Telangana · Creative Marketing Agency
+            </div>
+
+            <h1>
+                Good ideas deserve
+                <span>great execution.</span>
+            </h1>
+
+            <p class="hero-description">
+                We help businesses build a stronger digital presence
+                through thoughtful video editing, creative content
+                and digital marketing.
+            </p>
+
+            <div class="hero-actions">
+                <a href="https://wa.me/919149379162"
+                   target="_blank"
+                   rel="noopener"
+                   class="btn btn-primary">
+                    Start a Project ↗
+                </a>
+
+                <a href="#work" class="btn btn-outline">
+                    Explore Our Work ↓
+                </a>
+            </div>
+
+            <div class="hero-note">
+                Currently working with
+                <strong>Radiance High School, Adilabad</strong>
+                and other creative projects.
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- CLIENT STRIP -->
+
+<section class="intro-strip">
+    <div class="container strip-inner reveal">
+
+        <div class="strip-label">Selected Clients</div>
+
+        <div class="client-names">
+            <span>Aristotle World School</span>
+            <span>Gram App</span>
+            <span>Radiance High School</span>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- SERVICES -->
+
+<section class="section services" id="services">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <div class="eyebrow">What We Do</div>
+
+            <h2>
+                Creative services.
+                <span class="accent">Clear purpose.</span>
+            </h2>
+
+            <p>
+                Everything your brand needs to communicate better,
+                look consistent and connect with the right audience.
+            </p>
+        </div>
+
+        <div class="services-grid">
+
+            <article class="service-card reveal">
+                <span class="service-number">01 / VIDEO</span>
+                <h3>Video Editing</h3>
+                <p>
+                    Engaging Reels, Shorts and YouTube videos with
+                    thoughtful cuts, subtitles, sound design
+                    and colour grading.
+                </p>
+            </article>
+
+            <article class="service-card reveal">
+                <span class="service-number">02 / SOCIAL</span>
+                <h3>Social Media Management</h3>
+                <p>
+                    Content planning, creative direction and
+                    consistent social media management to
+                    strengthen your online identity.
+                </p>
+            </article>
+
+            <article class="service-card reveal">
+                <span class="service-number">03 / ADVERTISING</span>
+                <h3>Ads & Lead Generation</h3>
+                <p>
+                    Campaign creatives and digital advertising
+                    designed to connect your business with
+                    potential customers.
+                </p>
+            </article>
+
+            <article class="service-card reveal">
+                <span class="service-number">04 / DESIGN</span>
+                <h3>Creative Design</h3>
+                <p>
+                    Brand visuals, promotional graphics and
+                    digital creatives that keep your business
+                    looking consistent.
+                </p>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- OUR WORK - COMPACT 9:16 DUAL-SIDE STACK SHOWREEL -->
+
+<section class="section work" id="work">
+    <div class="container">
+
+        <div class="work-header reveal">
+            <div class="section-heading">
+                <div class="eyebrow">Selected Projects</div>
+
+                <h2>
+                    Work that
+                    <span class="accent">speaks.</span>
+                </h2>
+
+                <p>
+                    A selection of promotional videos and
+                    creative projects we've worked on.
+                </p>
+            </div>
+
+            <div class="work-count">
+                OUR PORTFOLIO / 9:16 SHOWREELS
+            </div>
+        </div>
+
+        <div class="reel-stage-wrap reveal">
+            <button type="button"
+                    class="reel-nav-btn"
+                    id="prevReelBtn"
+                    aria-label="Previous showreel video"
+                    title="Previous">&lsaquo;</button>
+
+            <div class="reel-deck" id="reelDeck">
+                <!-- SHOWREEL 01 -->
+                <article class="work-card" data-slot="0">
+                    <div class="video-frame">
+                        <video controls preload="metadata"
+                               playsinline
+                               poster="assets/images/work/hotel-pratap.jpg">
+                            <source src="assets/videos/hotel-pratap.mp4"
+                                    type="video/mp4">
+                            Your browser does not support video.
+                        </video>
+                    </div>
+                    <div class="work-info">
+                        <div>
+                            <div class="work-category">Hospitality</div>
+                            <h3>Hotel Pratap</h3>
+                            <p>Hotel Tour · Chokothali</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- SHOWREEL 02 -->
+                <article class="work-card" data-slot="1">
+                    <div class="video-frame">
+                        <video controls preload="metadata"
+                               playsinline
+                               poster="assets/images/work/shree-shyam.jpg">
+                            <source src="assets/videos/shree-shyam.mp4"
+                                    type="video/mp4">
+                            Your browser does not support video.
+                        </video>
+                    </div>
+                    <div class="work-info">
+                        <div>
+                            <div class="work-category">Jewellery</div>
+                            <h3>Shree Shyam Artificial</h3>
+                            <p>1 Gram Gold · Etawah</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- SHOWREEL 03 -->
+                <article class="work-card" data-slot="2">
+                    <div class="video-frame">
+                        <video controls preload="metadata"
+                               playsinline
+                               poster="assets/images/work/shree-shyam-collection.jpg">
+                            <source src="assets/videos/shree-shyam-collection.mp4"
+                                    type="video/mp4">
+                            Your browser does not support video.
+                        </video>
+                    </div>
+                    <div class="work-info">
+                        <div>
+                            <div class="work-category">Fashion</div>
+                            <h3>Shree Shyam Collection</h3>
+                            <p>Necklace · Maang Tikka</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- SHOWREEL 04 -->
+                <article class="work-card" data-slot="-1">
+                    <div class="video-frame">
+                        <video controls preload="metadata"
+                               playsinline
+                               poster="assets/images/work/paankunwar-school.jpg">
+                            <source src="assets/videos/paankunwar-school.mp4"
+                                    type="video/mp4">
+                            Your browser does not support video.
+                        </video>
+                    </div>
+                    <div class="work-info">
+                        <div>
+                            <div class="work-category">Education</div>
+                            <h3>Paankunwar School</h3>
+                            <p>Admissions Open 2026–27</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <button type="button"
+                    class="reel-nav-btn"
+                    id="nextReelBtn"
+                    aria-label="Next showreel video"
+                    title="Next">&rsaquo;</button>
+        </div>
+
+        <div class="reel-footer-bar">
+            <span class="reel-indicator">
+                Showreel <strong id="reelIndexText">1 / 4</strong>
+            </span>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- PROCESS -->
+
+<section class="section process" id="process">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <div class="eyebrow">The Process</div>
+
+            <h2>
+                From your idea to
+                <span class="accent">the final edit.</span>
+            </h2>
+
+            <p>
+                A straightforward process that keeps things
+                clear from the first conversation to final delivery.
+            </p>
+        </div>
+
+        <div class="process-grid">
+
+            <article class="process-item reveal">
+                <span class="process-number">01 — DISCOVER</span>
+                <h3>Tell us what you need.</h3>
+                <p>
+                    Share your idea, business details, raw footage
+                    and the kind of content you want to create.
+                </p>
+            </article>
+
+            <article class="process-item reveal">
+                <span class="process-number">02 — CREATE</span>
+                <h3>We bring it to life.</h3>
+                <p>
+                    We work on the creative direction, editing
+                    and production according to the agreed requirements.
+                </p>
+            </article>
+
+            <article class="process-item reveal">
+                <span class="process-number">03 — DELIVER</span>
+                <h3>Ready for your audience.</h3>
+                <p>
+                    Receive your completed project and review
+                    the final delivery according to the agreed scope.
+                </p>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="section about" id="about">
+    <div class="container">
+
+        <div class="about-layout">
+
+            <div class="about-title reveal">
+                <div class="eyebrow">A Little About Us</div>
+
+                <h2>
+                    Small details.
+                    <br>
+                    <span class="accent">Big difference.</span>
+                </h2>
+            </div>
+
+            <div class="about-content reveal">
+
+                <p>
+                    <strong>UniKreate</strong> is an Adilabad-based
+                    creative marketing agency helping schools,
+                    restaurants, creators and local businesses
+                    strengthen their online presence.
+                </p>
+
+                <p>
+                    We believe good marketing isn't just about
+                    making something look attractive. It's about
+                    understanding the business, communicating
+                    the right message and creating work that
+                    people remember.
+                </p>
+
+                <p>
+                    We're currently working with
+                    <strong>Radiance High School, Adilabad</strong>,
+                    along with other clients and creative projects.
+                </p>
+
+                <p>
+                    Our approach is simple: understand first,
+                    create with purpose and deliver work that
+                    represents the brand properly.
+                </p>
+
+                <div class="about-facts">
+
+                    <div class="fact">
+                        <strong>Adilabad</strong>
+                        <span>Our home base</span>
+                    </div>
+
+                    <div class="fact">
+                        <strong>Creative</strong>
+                        <span>Our approach</span>
+                    </div>
+
+                    <div class="fact">
+                        <strong>Digital</strong>
+                        <span>Our focus</span>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- FAQ -->
+
+<section class="section faq" id="faq">
+    <div class="container">
+
+        <div class="faq-layout">
+
+            <div class="faq-intro reveal">
+                <div class="eyebrow">Frequently Asked</div>
+
+                <h2>
+                    A few things
+                    <span class="accent">to know.</span>
+                </h2>
+
+                <p>
+                    Have questions before getting started?
+                    Here's how working with us looks.
+                </p>
+            </div>
+
+            <div class="faq-list reveal">
+
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        How do we get started?
+                        <span class="faq-plus">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div>
+                            <p>
+                                Simply contact us on WhatsApp or Instagram.
+                                Tell us about your business, your requirements
+                                and the type of project you have in mind.
+                                We'll discuss the next steps with you.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        How long does video editing take?
+                        <span class="faq-plus">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div>
+                            <p>
+                                Delivery time depends on the video length,
+                                editing requirements and project complexity.
+                                We'll communicate the expected timeline
+                                before starting.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        How can I send my raw footage?
+                        <span class="faq-plus">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div>
+                            <p>
+                                You can share your raw videos through
+                                WhatsApp or Google Drive. For larger
+                                files, Google Drive is recommended.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        How does payment work?
+                        <span class="faq-plus">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div>
+                            <p>
+                                Pricing and payment details are discussed
+                                before the project begins. Once everything
+                                is agreed upon, we'll guide you through
+                                the payment process.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+    <div class="container">
+
+        <div class="contact-card reveal">
+
+            <div class="contact-card-content">
+
+                <div class="eyebrow">Start a Conversation</div>
+
+                <h2>
+                    Have something in mind?
+                    <span class="accent">Let's make it happen.</span>
+                </h2>
+
+                <p>
+                    Tell us about your business, your idea or
+                    your next project. We'd love to hear what
+                    you're working on.
+                </p>
+
+                <div class="contact-actions">
+
+                    <a href="https://wa.me/919149379162"
+                       target="_blank"
+                       rel="noopener"
+                       class="btn btn-primary">
+                        WhatsApp Us ↗
+                    </a>
+
+                    <a href="https://www.instagram.com/unikreate.co/"
+                       target="_blank"
+                       rel="noopener"
+                       class="btn btn-outline">
+                        Instagram ↗
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+    <div class="container">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+
+                <a href="#home" class="brand">
+                    <img src="assets/logo/logo.png"
+                         alt="UniKreate Logo"
+                         onerror="this.style.display='none'">
+                    <span>Uni<span>Kreate.</span></span>
+                </a>
+
+                <p>
+                    An independent creative marketing agency
+                    based in Adilabad, building meaningful
+                    digital experiences through creativity
+                    and thoughtful execution.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+                <h4>EXPLORE</h4>
+                <a href="#home">Home</a>
+                <a href="#services">Services</a>
+                <a href="#work">Our Work</a>
+                <a href="#about">About Us</a>
+            </div>
+
+
+            <div class="footer-links">
+                <h4>CONNECT</h4>
+                <a href="https://wa.me/919149379162"
+                   target="_blank" rel="noopener">
+                    WhatsApp
+                </a>
+
+                <a href="https://www.instagram.com/unikreate.co/"
+                   target="_blank" rel="noopener">
+                    Instagram
+                </a>
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+            <span>
+                © <span id="year"></span> UniKreate. All rights reserved.
+            </span>
+
+            <span>Creative work. Meaningful impact.</span>
+        </div>
+
+    </div>
+</footer>
+
+
+<!-- FLOATING WHATSAPP -->
+
+<a class="floating-whatsapp"
+   href="https://wa.me/919149379162"
+   target="_blank"
+   rel="noopener"
+   aria-label="Contact UniKreate on WhatsApp">
+
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 .5C7.45.5.5 7.42.5 15.94c0 2.72.72 5.38 2.1 7.72L.38 31.5l8.08-2.12a15.5 15.5 0 0 0 7.53 1.93h.01c8.54 0 15.49-6.93 15.5-15.45A15.35 15.35 0 0 0 26.95 4.9 15.38 15.38 0 0 0 16 .5zm0 28.2h-.01a12.9 12.9 0 0 1-6.57-1.8l-.47-.28-4.8 1.26 1.28-4.67-.3-.48a12.82 12.82 0 0 1-1.97-6.79C3.16 8.83 8.93 3.08 16 3.08c3.42 0 6.64 1.33 9.05 3.74a12.75 12.75 0 0 1 3.75 9.04c0 7.05-5.75 12.84-12.8 12.84zm7.02-9.6c-.39-.2-2.28-1.12-2.64-1.25-.35-.13-.61-.2-.87.2-.26.38-1 1.25-1.23 1.5-.22.26-.45.29-.83.1-.39-.2-1.64-.61-3.13-1.93-1.16-1.04-1.94-2.32-2.16-2.7-.23-.4-.03-.6.17-.8.17-.17.39-.45.58-.67.19-.22.26-.38.39-.64.13-.26.06-.48-.04-.68-.1-.19-.87-2.08-1.2-2.85-.32-.75-.64-.65-.87-.66h-.74c-.26 0-.68.1-1.03.48-.35.39-1.35 1.32-1.35 3.2 0 1.9 1.38 3.73 1.57 3.99.19.25 2.71 4.12 6.57 5.78.92.4 1.64.65 2.2.83.93.3 1.77.26 2.44.16.74-.11 2.28-.93 2.6-1.83.32-.9.32-1.67.23-1.83-.1-.16-.35-.26-.74-.45z"/>
+    </svg>
+
+</a>
+
+
+<script>
+// MOBILE NAVIGATION
+
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+menuToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('show');
+
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.innerHTML = isOpen ? '&times;' : '☰';
+});
+
+
+// CLOSE MOBILE MENU AFTER CLICKING A LINK
+
+document.querySelectorAll('#navLinks a').forEach(link => {
+    link.addEventListener('click', () => {
+        navLinks.classList.remove('show');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.innerHTML = '☰';
+    });
+});
+
+
+// COMPACT 9:16 DUAL-SIDE STACKED SHOWREEL WITH < AND > BUTTONS
+
+const reelCards = Array.from(document.querySelectorAll('#reelDeck .work-card'));
+const nextReelBtn = document.getElementById('nextReelBtn');
+const prevReelBtn = document.getElementById('prevReelBtn');
+const reelIndexText = document.getElementById('reelIndexText');
+let activeReelIndex = 0;
+let isAnimatingReel = false;
+
+function pauseAllReels() {
+    reelCards.forEach(card => {
+        const vid = card.querySelector('video');
+        if (vid) vid.pause();
+    });
+}
+
+function getSlotForIndex(idx) {
+    const total = reelCards.length;
+    let diff = idx - activeReelIndex;
+    if (diff > total / 2) diff -= total;
+    if (diff < -total / 2) diff += total;
+    if (total === 4 && diff === -2) diff = 2;
+    return diff;
+}
+
+function renderReelStack() {
+    reelCards.forEach((card, idx) => {
+        card.dataset.slot = String(getSlotForIndex(idx));
+    });
+    reelIndexText.textContent = `${activeReelIndex + 1} / ${reelCards.length}`;
+}
+
+function cycleNextReel() {
+    if (isAnimatingReel || reelCards.length < 2) return;
+    isAnimatingReel = true;
+    pauseAllReels();
+
+    const currentCard = reelCards[activeReelIndex];
+    currentCard.classList.add('swipe-left');
+
+    setTimeout(() => {
+        currentCard.classList.remove('swipe-left');
+        activeReelIndex = (activeReelIndex + 1) % reelCards.length;
+        renderReelStack();
+        isAnimatingReel = false;
+    }, 240);
+}
+
+function cyclePrevReel() {
+    if (isAnimatingReel || reelCards.length < 2) return;
+    isAnimatingReel = true;
+    pauseAllReels();
+
+    const currentCard = reelCards[activeReelIndex];
+    currentCard.classList.add('swipe-right');
+
+    setTimeout(() => {
+        currentCard.classList.remove('swipe-right');
+        activeReelIndex = (activeReelIndex - 1 + reelCards.length) % reelCards.length;
+        renderReelStack();
+        isAnimatingReel = false;
+    }, 240);
+}
+
+nextReelBtn.addEventListener('click', cycleNextReel);
+prevReelBtn.addEventListener('click', cyclePrevReel);
+renderReelStack();
+
+
+// FAQ ACCORDION
+
+document.querySelectorAll('.faq-question').forEach(button => {
+    button.addEventListener('click', () => {
+
+        const currentItem = button.closest('.faq-item');
+        const isOpen = currentItem.classList.contains('open');
+
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.classList.remove('open');
+            item.querySelector('.faq-question')
+                 .setAttribute('aria-expanded', 'false');
+        });
+
+        if (!isOpen) {
+            currentItem.classList.add('open');
+            button.setAttribute('aria-expanded', 'true');
+        }
+    });
+});
+
+
+// CURRENT YEAR
+
+document.getElementById('year').textContent =
+    new Date().getFullYear();
+
+
+// CLOSE MENU WHEN CLICKING OUTSIDE
+
+document.addEventListener('click', (event) => {
+    if (
+        !navLinks.contains(event.target) &&
+        !menuToggle.contains(event.target)
+    ) {
+        navLinks.classList.remove('show');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.innerHTML = '☰';
+    }
+});
+
+
+// SMOOTH SCROLL REVEAL
+
+const revealItems = document.querySelectorAll('.reveal');
+
+if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                obs.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -30px 0px'
+    });
+
+    revealItems.forEach(el => observer.observe(el));
+} else {
+    revealItems.forEach(el => el.classList.add('visible'));
+}
+</script>
+
+</body>
+</html>
